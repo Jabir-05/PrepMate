@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Placement Tracker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo"><i class="fas fa-graduation-cap"></i> Placement Tracker</div>
+  <ul class="nav-links">
+    <li><a href="#tracker"><i class="fas fa-tasks"></i> Tracker</a></li>
+    <li><a href="#addTask"><i class="fas fa-plus-circle"></i> Add Task</a></li>
+    <li><a href="#notesSection"><i class="fas fa-sticky-note"></i> Notes</a></li>
+    <li><a href="#summarySection"><i class="fas fa-chart-line"></i> Summary</a></li>
+    <li><button id="themeToggle"><i class="fas fa-moon"></i></button></li>
+  </ul>
+</nav>
+
+<main>
+<div class="container">
+  <aside class="sidebar">
+    <h3>Daily Progress</h3>
+    <ul id="dailyList"></ul>
+    <h4>Filter Tasks</h4>
+    <select id="filterCategory" onchange="applyFilter()">
+      <option value="all">All</option>
+      <option value="DSA">DSA</option>
+      <option value="SQL">SQL</option>
+      <option value="FullStack">Full Stack</option>
+      <option value="CS">CS</option>
+      <option value="English">English</option>
+    </select>
+  </aside>
+
+  <section class="content">
+    <section id="tracker">
+      <h2>Weekly Tracker</h2>
+      <label for="weekSelect">Select Week:</label>
+      <select id="weekSelect">
+        <option value="1">Week 1</option>
+        <option value="2">Week 2</option>
+        <option value="3">Week 3</option>
+        <option value="4">Week 4</option>
+        <option value="5">Week 5</option>
+        <option value="6">Week 6</option>
+      </select>
+
+      <div class="progress-container">
+        <div id="progressBar" class="progress-bar">0%</div>
+      </div>
+
+      <table id="tasksTable">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>DSA</th>
+            <th>SQL</th>
+            <th>Full Stack</th>
+            <th>CS Fundamentals</th>
+            <th>English / HR</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <section id="addTask">
+      <h2>Add Custom Task</h2>
+      <table id="customTaskRow">
+        <tr>
+          <td><input type="text" id="customDay" placeholder="Day"></td>
+          <td><input type="text" id="customDSA" placeholder="DSA"></td>
+          <td><input type="text" id="customSQL" placeholder="SQL"></td>
+          <td><input type="text" id="customFull" placeholder="Full Stack"></td>
+          <td><input type="text" id="customCS" placeholder="CS"></td>
+          <td><input type="text" id="customEnglish" placeholder="English/HR"></td>
+          <td><button onclick="addCustomTask()"><i class="fas fa-plus"></i> Add</button></td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="notesSection">
+      <h2>Weekly Notes</h2>
+      <textarea id="notes" placeholder="Write your progress, thoughts, or extra tasks..."></textarea>
+      <div class="note-buttons">
+        <button onclick="saveNotes()"><i class="fas fa-save"></i> Save Notes</button>
+        <button onclick="showNotes()"><i class="fas fa-eye"></i> Show Notes</button>
+        <button onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> Download PDF</button>
+      </div>
+      <div id="showNotesArea"></div>
+    </section>
+
+    <section id="summarySection">
+      <h2>Weekly Summary</h2>
+      <canvas id="summaryChart"></canvas>
+    </section>
+  </section>
+</div>
+
+<div id="badge">🏆</div>
+<script src="script.js"></script>
+</body>
+</html>
